@@ -1,0 +1,492 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\subsection{Superconductivity}
+\subsubsection{Retarded interactions}    
+The superconductivity is conventionally best understood as the presence of Cooper pairs. These are phonon mediated interactions between two conduction electrons of a metal.
+The BCS theory is more comprehensive and will be introduced later.
+
+In a dense lattice, we have ions and free electrons. When an electron fly by an ion, it displaces the ion's electron cloud. On a timescale, the fly-by happens much faster than the 
+cloud needs to settle back to equilibrium. For this reason, the trace of the moving electron can still be there when another one flies by. The second electron will be attracted towards the distortion,
+and at the same time, tries to put as much distance to the former electron due to electrostatic repulsion. 
+
+First we need to consider the Coulomb force between the two electrons. Since the retarded interaction is best described in momentum space, will need the Fourier transformed Coulomb potential.
+The integral is going to diverge for $r\rightarrow 0$. To solve this problem, we
+introduce the Yakuwa potential which exponentially modulates the Coulomb potential:
+\begin{equation}
+    V_{\lambda}(r) = \frac{1}{4\pi\epsilon_0} \frac{e^2}{r} e^{-r\lambda}, \label{eq:Yakuma}
+\end{equation}
+The motivation for introducing the exponential factor is so that the Fourier transform can be more easily performed.
+Letting $\lambda\rightarrow 0$ in the result, we obtain after \cite{Cupcake}:
+\begin{equation} \label{eq:Pot_repulsive_el}
+    V_{\bm{k},\bm{k}',\bm{q}} = V_{\text{el}}(\bm{q}) := \frac{1}{4\pi\epsilon_0} \frac{2\pi e^2}{\bm{q}^2},
+\end{equation}
+with $\bm{q}$ the momentum transfer during the interaction.
+
+
+Akin to the interacting electron gas, we define an electron interacting Hamiltonian and add the photon-mediated interaction:
+\[
+    H = \sum_{\bm{k},\sigma} \epsilon_{\bm{k}} c_{\bm{k},\sigma}^{\dagger}c_{\bm{k},\sigma} + \sum_{\bm{k},\sigma,\bm{k}',\sigma'}
+        V_{\bm{k}\bm{k}', \bm{q}} c_{\bm{k}-\bm{q},\sigma}^{\dagger}c_{\bm{k}+\bm{q},\sigma'}^{\dagger}c_{\bm{k},\sigma}c_{\bm{k}',\sigma'} + V_{e^-\text{phonon}}
+\]
+where $V_{e^-\text{phonon}}$ usually depends on the sum picturing the phonons-modes $\lambda$. These modes are similar to the oscillations modes we have in a CO$_2$-molecule for example.
+The expression that forms the phonon-dependent potential in momentum space reads 
+\begin{equation} \label{eq:Pot_phonon_interaction}
+    V_{e^-\text{phonon}} = \sum_{\bm{k},\bm{q},\sigma} M_{\bm{q}}\left(a_{-\bm{q}^{\dagger}} + a_{\bm{q}}\right) c_{\bm{k}+\bm{q},\sigma}^{\dagger}c_{\bm{k},\sigma}.
+\end{equation}
+$M_{\bm{q}}\left(a_{-\bm{q}^{\dagger}} + a_{\bm{q}}\right) $ is a matrix element of the coupling between the electron and the phonon. 
+The $a_{\bm{q}}$ and $a_{\bm{q}}^{\dagger}$ are annihilation and creation operators of a phonon with wave vector $\bm{q}$. Since the phonon can be modeled as a wave propagating
+through ions bound with springs, the operators $a,a^{\dagger}$ are similar the quantum oscillator ladder operators.
+
+The matrix element $M$ is a function of the eigenfrequency 
+of the phonon $\omega_{\bm{q},\lambda}$ and the Fourier transform $\tilde{V}$ of the electrostatic potential $V_{\lambda}(\bm{q})$ between the electron
+and the phonon of mode $\lambda$, if included.
+\[
+    M_{\bm{q},\lambda} = \im (\bm{q}\cdot \bm{\xi}_{\lambda}) \sqrt{\frac{\hbar}{2M\omega_{\bm{q},\lambda}}} \tilde{V}_{\lambda}(\bm{q}).
+\]
+We do not provide here a detailed calculation of $M_{q,\lambda}$. This pairing is much weaker than the electron-photon interaction. 
+Another important fact is that for $\bm{q}\rightarrow 0$, the matrix element $M$ vanishes. $M$ is proportional to $\bm{q}$ which illustrate how the electron-phonon interaction
+happens between a point charge and a dipole. Finally, the square root strongly resembles the harmonic oscillator's oscillation frequency $\omega_0=\sqrt{k/M}$.
+
+We can now use a more complete potential in the Hamiltonian involving both the electrostatic (Eq. \ref{eq:Pot_repulsive_el}) and effective
+phonon-mediated interactions (more details in Ref.\cite{FossheimSudbo2004}, involves the propagator of the phonons):
+\begin{equation}\label{eq:V_eff_phonon}
+    V_{\text{eff}}(\bm{q}, \omega) =  V_{\text{el}}(\bm{q}) + V^{(ph)}_{\text{eff}}(\bm{q},\omega)
+     = \frac{1}{4\pi\epsilon_0} \frac{2\pi e^2}{\bm{q}^2} + \frac{2|M_{\bm{q}}|^2\omega_{\bm{q}}}{\omega^2 - \omega_{\bm{q}}^2}.
+\end{equation}
+
+Here we have reached a very important point. This new potential can be in some case negative, which means it results in an attractive interaction between the electrons. 
+In other words, in some cases the phonon exchange can be attractive, and even overcome the strong repulsive Coulomb potential. As drawn in Fig.\ref{fig:phononPot},
+the potential can be approximated. 
+
+\begin{figure}[H]\centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            width=7cm,   % Adjust the width
+            height=5cm,  % Adjust the height
+            xtick={-2,2},
+            xticklabels = {$-\omega_{\bm{q}}$,$\omega_{\bm{q}}$},
+            xticklabel style={anchor=south}, % Place xtick labels above the axis
+            ytick=\empty,
+            unbounded coords=jump,
+            xmin=-5, xmax=5,
+            xlabel = \(\omega\),
+            ylabel = {\(V_{\text{eff}}(\omega)\)},
+            legend style={draw=none},
+            ymin = -5, ymax = 5,
+            restrict y to domain =-100:5
+        ]
+        \pgfplotsset{every axis/.append style={line width=1pt}}
+
+
+        %Here the blue parabola is defined
+        \addplot [
+            domain=-5:-2, 
+            samples=100, 
+            color=black,
+            ]
+            {1 /(-x-2)};
+            \addplot [
+                domain=2:5, 
+                samples=100, 
+                color=black,
+                ]{1 /(x-2)};
+        \addplot [
+            domain=-2:-1.4142, 
+            samples=100, 
+            color=TamGreen,
+            ]
+            {1 /(-x-2) + 1/(x-2) +2};
+        \addplot [
+            domain=-1.4142:1.4142, 
+            samples=100, 
+            color=black,
+            ]
+            {1 /(-x-2) + 1/(x-2) +2};
+        \addplot [
+            domain=1.4142:2, 
+            samples=100, 
+            color=TamGreen,
+            ]
+            {1 /(-x-2) + 1/(x-2) +2};
+        \end{axis}
+
+        \end{tikzpicture}\hspace{1cm}
+        \begin{tikzpicture}
+            \begin{axis}[
+                axis lines=middle,
+                width=7cm,   % Adjust the width
+                height=5cm,  % Adjust the height
+                xtick={-2,2},
+                xticklabels = {$-\omega_{\bm{q}}$,$\omega_{\bm{q}}$},
+                xticklabel style={anchor=south}, % Place xtick labels above the axis
+                ytick=\empty,
+                unbounded coords=jump,
+                xmin=-5, xmax=5,
+                xlabel = \(\omega\),
+                ylabel = {\(V_{\text{eff}}(\omega)\)},
+                legend style={draw=none},
+                ymin = -5, ymax = 5,
+                restrict y to domain =-100:5
+            ]
+            \pgfplotsset{every axis/.append style={line width=1pt}}
+        
+            \addplot [
+                domain=-2.000001:2.0000001,
+                samples=200,
+                color=TamGreen,
+                thick,
+            ]
+            {abs(x) < 2 ? -3 : 0};
+            \end{axis}
+            \end{tikzpicture}
+        \caption{On the left, the course of the phonon-mediated effective potential $V_{\text{eff}}$ defined in Eq. \ref{eq:V_eff_phonon}. For some values of $\omega$ the potential is attractive.
+        On the right is a simplified version of the potential that revealed itself to be very accurate with the experiments. The figure is inspired by \cite{FossheimSudbo2004}.}
+        \label{fig:phononPot}
+    \end{figure}
+
+    We now wish to restrict the description where the interaction remains attractive. This happens within a thin shell around the Fermi surface. Moreover, after the phonon exchange, the two
+    electrons' momentum still need to be contained inside the shell. Together with the Coulomb repulsion that tries to put as much distance between the particles in the shortest amount of time,
+    the pairing is the strongest for momenta of opposite signs $\bm{k}=-\bm{k}'$, cf. Fig\ref{fig:ScatteringKphonon}.
+    \begin{figure}[H]\centering
+    \begin{tikzpicture}
+        \coordinate (O) at (-3, -3);
+        \coordinate (a) at (2.21, -0.981);
+        \coordinate (b) at (1.2, 2.078);
+        \filldraw[color=TamDarkBlue2, fill = white!0 , thick, dotted](0,0) circle (2.7);
+        \filldraw[color=TamDarkBlue, fill = white!0, very thick](0,0) circle (1.9);
+        \draw[->, thick, color = black!70] (0,0) -- (a) node[midway,anchor = south]{$\bm{k}'$};
+        \draw[->, thick, color = black!70] (0,0) -- (b) node[midway,anchor = west]{$\bm{k}$};
+        \draw[->, thick, color = TamGreen] (a) -- ++(2,-0.3) node[midway, anchor = south]{$\bm{q}$};
+        \draw[->, thick, color = black!70] (b) -- ++(-2,0.3) node[midway, anchor = south]{$-\bm{q}$};
+        \coordinate (a) at (2.21, -0.981);
+        \draw[->, thick] (O) -- ++(.75,0) node[anchor = west]{$\bm{k_x}$};
+        \draw[->, thick] (O) -- ++(0,.75) node[anchor = south]{$\bm{k_y}$};
+        \filldraw[color=TamDarkBlue, fill = white!0](0,0) circle (0.05);
+    \end{tikzpicture}
+    \hspace{0.7cm}
+    \begin{tikzpicture}
+        \coordinate (a) at (1.697, 1.697);
+        \coordinate (b) at (-1.697, -1.697);
+        \coordinate (shift) at (0,-3);
+        \filldraw[color=TamDarkBlue2, fill = white!0 , thick, dotted](0,0) circle (2.7);
+        \filldraw[color=TamDarkBlue, fill = white!0, very thick](0,0) circle (1.9);
+        \draw[->, thick, color = black!70] (0,0) -- (a) node[midway,anchor = west]{$\bm{k}$};
+        \draw[->, thick, color = black!70] (0,0) -- (b) node[midway,anchor = north]{$\bm{k}'$};
+        \draw[->, thick, color = black!80] (a) -- ++(-2.3,0.8) node[midway, anchor = south]{$-\bm{q}$};
+        \draw[->, thick, color = black!80] (b) -- ++(2.3,-0.8) node[midway, anchor = north]{$\bm{q}$};
+        \filldraw[color=white, fill = white!0 , thick, dotted] (shift) circle (0.1);
+        \filldraw[color=TamDarkBlue, fill = white!0](0,0) circle (0.05);
+    \end{tikzpicture}
+    \caption{The scattering process of two electrons with opposite wave vectors $\bm{k}$ and $\bm{k}'$. We have a momentum transfer $\bm{q}$ between them. 
+    The thick line illustrates the Fermi surface and the dotted one the thin shell. As we see, if the electrons have opposite wave vectors, and the $\bm{k}$ electron
+    scatters into the shell, then the $\bm{k}'$ electron scatters in the shell as well. This is not always the case if the wave vectors do not agree, as we can see on the left figure.
+    The right figure points out the maximization process. With opposite wave vectors,
+    we get the largest possibility spectrum for the scattering. The illustration is inspired by \cite{FossheimSudbo2004}.}
+    \label{fig:ScatteringKphonon}
+\end{figure}
+The Hamiltonian that follows from these simplifications is called the BCS-reduced Hamiltonian and first found by Bardeen, Cooper and Schrieffer in 1957 \cite{BCS1957}.
+\begin{equation} \label{eq:BCS_ReducedHamiltonian}
+    H = \sum_{\bm{k},\sigma} \epsilon_{\bm{k}} c_{\bm{k},\sigma}^{\dagger}c_{\bm{k},\sigma} +
+     \sum_{\bm{k},\bm{k}',\sigma} V_{\bm{k}\bm{k}'} c_{\bm{k},\sigma}^{\dagger}c_{-\bm{k},\overline{\sigma}}^{\dagger}c_{-\bm{k}',\overline{\sigma}}c_{\bm{k}',\sigma},
+\end{equation}
+where $\overline{\sigma}$ is the opposite spin of $\sigma$. 
+The potential $V_{\bm{k}\bm{k}'}$ 
+ that modulates the strength of this pairing is now a matrix element that acts, if the wave vectors are close to the Fermi-surface. The electrons have to move in opposite directions with opposite spins.
+This phonon-mediated attractive interaction is called Cooper-pairing and is a coupling that happens in momentum space.
+
+\subsubsection{BCS theory}
+Using a mean field approach, we will reduce the interacting electron picture to an effective one-body description. Thereby one will need a self-consistent solution.
+The first step is to introduce the following expectation values:
+\begin{align}
+    b_{\bm{k}} = &\langle c_{-\bm{k}\downarrow}c_{\bm{k}\uparrow}\rangle, \label{eq:ExpectBCS} \\
+    b_{\bm{k}}^{\dagger} = &\langle c_{\bm{k}\uparrow}^{\dagger}c_{-\bm{k}\downarrow}^{\dagger}\rangle,  \label{eq:ExpectBCSDag}
+\end{align}
+which lead to a new expression for the $c$ operators:
+\begin{equation}
+    c_{-\bm{k}\downarrow}c_{\bm{k}\uparrow} = b_{\bm{k}} + \underbrace{c_{-\bm{k}\downarrow}c_{\bm{k}\uparrow} - b_{\bm{k}}}_{\delta_{b_{\bm{k}}}},
+\end{equation}
+In first order of $\delta_{b_{\bm{k}}}$, and upon introduction of the gap-operators
+\begin{align}
+    \Delta_{\bm{k}} := &-\sum_{\bm{k}'} V_{\bm{k}\bm{k}'} b_{\bm{k}}^{\dagger},\\
+    \Delta^{\dagger}_{\bm{k}} := &-\sum_{\bm{k}'} V_{\bm{k}\bm{k}'} b_{\bm{k}'}.\label{eq:DeltaBaseDef}
+\end{align}
+we obtain the following Hamiltonian:
+\begin{equation} \label{eq:HamiltonianBCS1}
+    H = \sum_{\bm{k}\sigma} \epsilon_{\bm{k}} c_{\bm{k}\sigma}^{\dagger}c_{\bm{k}\sigma} - \sum_{\bm{k}} \left( \Delta_{\bm{k}}^{\dagger} c_{-\bm{k}'\downarrow}c_{\bm{k}'\uparrow}  + \Delta_{\bm{k}}^{\dagger} c_{\bm{k}\uparrow} ^{\dagger}c_{-\bm{k}\downarrow}^{\dagger} -  b_{\bm{k}}^{\dagger} \Delta_{\bm{k}}^{\dagger} \right).
+\end{equation}
+This form is hard to work with wishing to express the quasi-particle spectrum. For this reason we will rotate the basis of the operators and obtain a diagonalizable Hamiltonian:
+\begin{equation}\label{eq:RotationBasis_c1}
+    \begin{pmatrix}
+        c_{\bm{k}\uparrow}\\
+        c_{-\bm{k}\downarrow}^{\dagger}
+    \end{pmatrix} = 
+    \begin{pmatrix}
+        \cos(\theta) & -\sin(\theta)\\
+        \sin(\theta) & \cos(\theta)
+    \end{pmatrix}
+    \begin{pmatrix}
+        \eta_{\bm{k}}\\
+        \gamma_{\bm{k}}
+    \end{pmatrix},
+\end{equation}
+along with the complete transposed equivalent. In other words we seek $\theta$ such, that the terms with a $\gamma^{\dagger}\eta$ and $\eta^{\dagger}\gamma$ contribution vanish.
+$\Delta$ is an order parameter and owns a complex phase fluctuation, which is challenging. In other words one can write
+$\Delta = |\Delta|e^{\im\tau}$ where $\tau$ has some fluctuations, but we are going to ignore them.
+We can set
+\begin{equation*}
+    \Delta_{\bm{k}} = \Delta_{\bm{k}}^{\dagger}~~~~ \text{and} ~~~~ \tan(2\theta) = -\frac{\Delta_{\bm{k}}}{\epsilon_{\bm{k}}}
+\end{equation*}
+and introduce two new variables called the coherence factors:
+\begin{align}
+    v_{\bm{k}}^2 := \sin(\theta)^2 &= \frac{1}{2} \left(1 - \frac{\epsilon_{\bm{k}}}{E_{\bm{k}}}\right), \label{eq:coherenceFac_v}\\
+    u_{\bm{k}}^2 := \cos(\theta)^2 &= \frac{1}{2} \left(1 + \frac{\epsilon_{\bm{k}}}{E_{\bm{k}}}\right)  \label{eq:coherenceFac_u},
+\end{align}
+along with a new energy $E_{\bm{k}} = \sqrt{\epsilon_{\bm{k}}^2 + |\Delta_{\bm{k}}|^2}$. These factors play an important
+role in NMR, as well as in the ultrasound propagation in superconductors. Cooper and Schrieffer made some correct
+predictions in an advanced many-body system. This is labelled as one of the greatest achievements in condensed matter physics in the 20-th century \cite{FossheimSudbo2004}.
+
+We obtain a Hamiltonian that looks very similar to a free fermion quasiparticle gas:
+\begin{equation}\label{eq:HamiltonianBCS2}
+    H = \underbrace{\sum_{\bm{k}} \left(\epsilon_{\bm{k}} + \Delta_{\bm{k}} b_{\bm{k}}^{\dagger}\right)}_{\substack{=:H_0~ \text{constant}\\\text{ mean-field term}}}  
+    + \underbrace{\sum_{\bm{k}} E_{\bm{k}}\left(\eta_{\bm{k}}^{\dagger}\eta_{\bm{k}} - 
+    \gamma_{\bm{k}}^{\dagger}\gamma_{\bm{k}}\right)}_{\substack{\text{Spinless fermionic system with} 
+    \\\text{two types of fermions of}\\\text{energies }E_{\bm{k}}\text{ and }-E_{\bm{k}}.}}.
+\end{equation}
+This expression do not contain the interactions of two types of particles in a mean field. 
+There are no spins involved due to the fact that we describe the quasiparticles as a linear combination of electrons and holes with opposite spins (see Eq. \ref{eq:RotationBasis_c1}) \cite{FossheimSudbo2004}.
+The two relevant degrees of freedom are distinct linear combinations of particle-hole 
+pairs with spin-singlet components. However, the resulting quasiparticles are not spin-singlets, as they carry a non-zero spin.
+The degrees of freedom are therefore preserved.
+
+The energy $E_{\bm{k}}$ presents a gap in the energy of the quasiparticles when looking at the Fermi-surface $\epsilon_{\bm{k}}=0$ (we remember that $\mu$ is present in $\epsilon_{\bm{k}}$).
+This is due to the fact that the expectation values we introduced in Eqs. \ref{eq:ExpectBCS} and \ref{eq:ExpectBCSDag} do not vanish. The gap is a result of the Cooper-pairing. These expectation values
+are the order parameters of the Meissner state and shouldn't be confused with the superconducting gap $\Delta$. They can however be zero both at the same time. \\
+
+A grand canonical description lets us define the partition function for such Hamiltonian \cite{FossheimSudbo2004} with additional details in Ref.\cite{Arto}:
+\[
+   Z_G = e^{-\beta H_0} \prod_{\bm{k}}  \left(1 + e^{-\beta E_{\bm{k}}}\right) \left(1 + e^{\beta E_{\bm{k}}}\right),
+\]
+from which we can derive the free energy of the system:
+\[
+    F = -\frac{1}{\beta}\ln(Z_G) = H_0 -\frac{1}{\beta}\sum_{\bm{k}} + \ln\left(1 + e^{-\beta E_{\bm{k}}}\right)\ln\left(1 + e^{\beta E_{\bm{k}}}\right),
+\]
+and at the low temperature limit $\beta\rightarrow \infty$ we obtain
+\[
+F=\sum_{\bm{k}} \epsilon_{\bm{k}} + \Delta_{\bm{k}}b_{\bm{k}}^{\dagger} E_{\bm{k}},
+\]
+
+The minimization of the free energy $F$ should self-consitently determine the gap $\Delta_{\bm{k}}$. This is a statement that depends neither on the momentum space structure,
+nor on the attraction of the potential \cite{FossheimSudbo2004}. $E_{\bm{k}}$ has an implicit $\Delta_{\bm{k}}$-dependence.
+We compute the derivation $\parDif{F}{\Delta_{\bm{k}}}$ and search the argument of the zero-position. Deriving one $\bm{k} $ from the sum is enough. We demand the following
+to be satisfied:
+\begin{equation}
+    \parDif{F}{\Delta_{\bm{k}}} = 0 ~,~~~ \parDif{F}{\Delta_{\bm{k}}^{\dagger}} = 0.
+\end{equation}
+This leads to
+\begin{equation*}
+    b_{\bm{k}}^{\dagger} = \Delta_{\bm{k}} \underbrace{\frac{\tanh(\beta E_{\bm{k}}/2)}{E_{\bm{k}}}}_{\chi(\bm{k})},
+\end{equation*}
+defining $\chi(\bm{k})$ as the pair-susceptibility, and gives how capable the system is to create Cooper-pairs \cite{FossheimSudbo2004}. If we allow us to relabel 
+$\bm{k}\rightarrow\bm{k}'$, then multiply on both sides
+with $-\sum_{\bm{k}} V_{\bm{k}\bm{k}'}$ and introduce Eq.\ref{eq:DeltaBaseDef}, we obtain the self-consistent equation for the gap. This is usually designated as the BCS gap equation.
+\begin{equation}\label{eq:BCS_gap_eq}
+    \Delta_{\bm{k}} = -\sum_{\bm{k}} V_{\bm{k}\bm{k}'} \Delta_{\bm{k}'}\frac{\tanh(\beta E_{\bm{k}'}/2)}{E_{\bm{k}'}}.
+\end{equation}
+
+
+Ref.\cite{FossheimSudbo2004} further emphasize that this equation is not limited to phonon mediated interaction, as long we
+do not specify the potential. Furthermore, Cooper-pairs can condensate, because in the pair the spin of the electrons adds up to zero.
+The pair is not ruled any more by the Pauli principle, and can take part into the superconducting condensate.
+Even if the formation temperature of Cooper-pairs in higher than the critical temperature $T_C$, this mean field approach makes these temperatures agree.
+
+As we introduced earlier, the gap has a complex phase fluctuation. This phase is hard to vary in good metals because the number of carrier electrons is high.
+On the other side, in poor metals, the fluctuations that break the pair are more easily reached, i.e. at a lower temperature than in good metal. Superconductivity
+is therefore more stable in metals of good value.
+
+\subsubsection{Generalized superconductivity}
+To achieve such generalization we let the formalism be open to other kind of interactions and do not restrict it to the thin shell around the Fermi-surface.
+The potential matrix-element can therefore take a more complex form than introduced in Eq. \ref{eq:V_eff_phonon}.
+
+We recall that the electrons move into a lattice. We can assume that this crystal owns some symmetries that are reflected in its crystallographic (complete) basis $\{g_{\eta}(\bm{k})\}$.
+Similar to the Bloch state, we could imagine that the symmetries emphasize some physical quantities. Assuming this, we propose a form for the potential that takes advantage
+of the basis.
+\[
+    V_{\bm{k}\bm{k}'} = \sum_{\eta} \lambda_{\eta} g_{\eta}(\bm{k})g_{\eta}(\bm{k}')
+\]
+$\eta$ is also often labelled as the channel \cite{FossheimSudbo2004}. Assuming we have a square lattice, 
+\begin{center}
+    \begin{tikzpicture}
+        \filldraw[color=black, fill = white , thick](0,0) circle (0.1);
+        \filldraw[color=black, fill = TamLightGreen , thick](1,0) circle (0.1);
+        \filldraw[color=black, fill = TamLightGreen , thick](-1,0) circle (0.1);
+        \filldraw[color=black, fill = TamLightGreen , thick](0,1) circle (0.1);
+        \filldraw[color=black, fill = TamLightGreen , thick](0,-1) circle (0.1);
+        
+        \filldraw[color=black, fill = TamYellow , thick](1,1) circle (0.1);
+        \filldraw[color=black, fill = TamYellow , thick](-1,1) circle (0.1);
+        \filldraw[color=black, fill = TamYellow , thick](1,-1) circle (0.1);
+        \filldraw[color=black, fill = TamYellow , thick](-1,-1) circle (0.1);
+    \end{tikzpicture}
+\end{center}
+\noindent with interaction strength $U/2$ on site, for nearest neighbours $2V$ and $4W$ for second-nearest neighbours. We can for each site describe their position with a shift vector 
+to the central site. Using
+\[
+    f(k,k')=\cos(k)\cos(k')+\sin(k)\sin(k'),
+\]
+Fourier transforming these displacements leads to the following:
+\[
+\begin{aligned}
+    V_{\bm{k}\bm{k}'} = U + &~2V\left(f(k_x,k_x')+ f(k_y,k_y')\right)\\
+    + &~4W \left(f(k_x,k_x') \cdot f(k_y,k_y')\right).
+\end{aligned} 
+\]
+We can then introduce the basis-functions $\{g_{\eta}(\bm{k})\}$ we talked about a few paragraphs ago.
+\begin{align*}
+    g_{1}(\bm{k}) =& \frac{1}{2\pi}\\
+    g_{2}(\bm{k}) =& \frac{1}{2\pi}\bigl( \cos(k_x) + \cos(k_y)\bigr), \tag{$s$-wave}\\
+    g_{3}(\bm{k}) =& \frac{1}{2\pi}\cos(k_x) \cos(k_y),\\
+    g_{4}(\bm{k}) =& \frac{1}{2\pi}\bigl( \cos(k_x) - \cos(k_y)\bigr), \tag{$d$-wave}\\
+    g_{5}(\bm{k}) =& \frac{1}{2\pi}\sin(k_x) \sin(k_y),\\
+\end{align*}
+from which we get the following lambdas $\lambda_1 = 2U\pi^2, ~ \lambda_2=\lambda_4 = 4V\pi^2, ~ \lambda_3=\lambda_5=4W \pi^2$, and for greater
+$\eta$ we set $\lambda_{\eta\ge6} =0$.
+
+For $\eta \in \{1,2\}$, the corresponding $g$ is the identity under all symmetries of $C_{v4}$ and for $\eta \in \{3,4,5\}$ we observe a change of sign under  $\pi/2$ rotations.
+The same behaviour is found in the spherical harmonics for the respective  quantum numbers $l=0$ and $l=2$. From this we can deduce the use of the terms $s$-wave and $d$-wave.
+$s$-wave is isotropic in the momentum space whereas the $d$-wave has a different contour for its part with positive phase
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (2.5,0);
+        \coordinate (C) at (7.5,0);
+        \filldraw[draw = TamLightGreen ,fill=TamLightGreen!30]  (A) circle (1.3);
+        \fill[fill=TamYellow!50] (B)++(-0.5,0) arc[x radius = 2, y radius = 1.5 , start angle=180, end angle=-180];
+        \fill[fill=TamYellow!50] (B)++(0.0,0) arc[x radius = 1.5, y radius = 2 , start angle=180, end angle=-180];
+        
+        \fill[fill=red!20, thick] (C) arc[x radius = 1, y radius = 2 , start angle=180, end angle=-180] ;
+        \filldraw[draw=TamDarkBlue,fill=TamDarkBlue!30] (C)++(-1,0) arc[x radius = 2, y radius = 1 , start angle=180, end angle=-180] ;
+        \draw[draw=red] (C) arc[x radius = 1, y radius = 2 , start angle=180, end angle=-180] ;
+
+        \node[anchor=center] at ($(A) - (0,2.5)$) {$s$-wave};
+        \node[anchor=center] at ($(B) - (-1.5,2.5)$) {ext. $s$-wave};
+        \node[anchor=center] at ($(C) - (-1,2.5)$) {$d$-wave};
+
+    \end{tikzpicture}
+    \caption{Different gap contours in the momentum space. The $s$-wave is isotropic and extended $s$-wave has a more complex
+     surface (see appendix \ref{sec:Unconventional_order_parameters}).
+    The $d$-wave has a splitting for its part with positive and negative phase. We observe a degeneracy where the two parts overlap.}
+\end{figure}
+
+Further we can reintroduce the BCS gap equation \ref{eq:BCS_gap_eq}, and obtain a lattice-dependent form for the gap ($\natset{5}=\{1,..,5\}$):
+\begin{equation}
+    \begin{aligned}
+    \Delta_{\bm{k}} =& -\sum_{\bm{k}'} V_{\bm{k}\bm{k}'}\Delta_{\bm{k}'}\chi(E_{\bm{k}})\\
+    =& -\sum_{\eta\in\natset{5}} \lambda_{\eta} g_{\eta}(\bm{k}) \underbrace{\sum_{\bm{k}'} g_{\eta}(\bm{k}') \Delta_{\bm{k}'}\chi(E_{\bm{k}'})}_{=: \Delta_{\eta}/\lambda_{\eta}}\\
+    =& \sum_{\eta\in\natset{5}}\Delta_{\eta} g_{\eta}(\bm{k}).
+    \end{aligned}
+\end{equation}
+The gap is a linear combination of the physical quantities $g_{\eta}(\bm{k})$.
+The newly introduced $\Delta_{\eta}$ are independent of the wave vector $\bm{k}$ but are function of the temperature. We can express these in the basis 
+of another $\eta'$ ($\lambda_{\eta\ge6} =0$):
+\begin{align*}
+    \Delta_{\eta} = &~\sum_{\eta' \in \natset{5}} \Delta_{\eta'} \mathcal{M}_{\eta,\eta'}\\
+    \mathcal{M}_{\eta,\eta'} =& -\lambda_{\eta}\sum_{\bm{k}} g_{\eta}(\bm{k})g_{\eta'}(\bm{k}) \chi(E_{\bm{k}}).
+\end{align*}
+These are numerical cumbersome to compute, but taking $U>0$, $V<0$ and $W=0$ in the square lattice we obtain no attraction in the 
+$\lambda_1$-channel but attraction in the $s$- and $d$-wave channels. This tells us a lot like \cite{FossheimSudbo2004} analysed it. 
+First the gap is highly associated to the Fourier transform of the wave function of the Cooper-pairs.    
+Further the gap accommodate itself ``to be zero in the channel where the wave function is non-zero for zero separation between the electrons''\cite{FossheimSudbo2004} p.92.
+The $s$- and $d$-wave channels are preferred, in order to avoid the on-site Coulomb repulsion (i.e. the Coulomb force between the two members of the pair).
+This can be put in comparison with the special
+case of the phonon pairing. In the latest the electrons used retardation processes to cancel out the repulsion. They avoided themselves in time. 
+Here the avoidance takes place in space.
+
+The manifestation of the retardation effects are actually a direct consequence of restricting ourselves to a thin shell around the Fermi-surface.
+Logically if we have a Cooper pair formation that does not follow this restriction, the whole Brillouin zone should be taken into account to compute the gap.\\
+
+We can express the Fourier transform of the gap as $\Delta(\bm{r}) = \sum_{\bm{k}} \Delta_{\bm{k}} e^{i\bm{k}\bm{r}}$, which leads $\Delta(0) = \sum_{\bm{k}} \delta_{\bm{k}}$.
+However, a repulsive interaction is obtained for $\Delta(\bm{0}) \neq 0$, so we need to find $\Delta_{\bm{k}}$, whose sum satisfies this. 
+This can be done using the $s$-wave and $d$-wave channels, i.e. $\Delta_{\bm{k}} = \Delta_0(T)g_2(\bm{k})$ and $\Delta_{\bm{k}} = \Delta_0(T)g_4(\bm{k})$.
+We already motivated superconductivity and its difficulty to maintain due to the phase fluctuations above the (freezing) critical temperature $T_C$. 
+However, superconductivity involving $d$-wave channels is believed \cite{FossheimSudbo2004} p.92 to be found in materials with high $T_C$.
+$\Delta_{\bm{k}} = \Delta_0(T)g_4(\bm{k})$ is therefore a good case of study.
+\subsubsection{Density of Meissner states}
+    The density of state can be computed from the Green's function of the superconducting condensate:
+    \[
+    G(\bm{k}, t; \sigma) = - \im \langle 0 | c_{\bm{k}\sigma}(t) c_{\bm{k}\sigma}^{\dagger}(0) | 0 \rangle
+\]
+    where $| 0 \rangle$ is the superconducting ground state, state to the lowest eigenvalue of eq.\ref{eq:HamiltonianBCS2}.
+    Since we here only consider spin singlet pairing, the expression should be spin-independent. We show this by first studying $\sigma=\uparrow$. 
+    After performing a Fourier transform, one can nicely split the propagator in the sum of free $\eta$- and $\gamma$-particles in the superconducting state.
+    Employing to coherence factors of Eqs.\ref{eq:coherenceFac_u} and \ref{eq:coherenceFac_v} in the Fourier transformed expression of the propagator, we obtain
+    \[
+        G(\bm{k}, \omega; \uparrow) = \frac{u_{\bm{k}}^2}{\omega - E_{\bm{k}} + \im\delta_{\bm{k}}} + \frac{v_{\bm{k}}^2}{\omega + E_{\bm{k}} - \im\delta_{\bm{k}}}.
+    \]
+    From this we achieve an expression for the spectral weight:
+    \[
+        A(\bm{k}, \omega; \uparrow) = u^2_{\bm{k}}\delta(\omega - E_{\bm{k}}) + v^2_{\bm{k}}\delta(\omega + E_{\bm{k}}).
+    \]
+    This value is spin independent and using the arguments we've just given in such a case, we find
+    \begin{align*}
+        D_s(\omega) =& \frac{1}{N} \sum_{\bm{k}} A(\bm{k},\omega)\\
+            =& \frac{1}{N} \sum_{\bm{k}} \left(u^2_{\bm{k}}\delta(\omega - E_{\bm{k}}) + v^2_{\bm{k}}\delta(\omega + E_{\bm{k}})\right).
+    \end{align*}
+    The density of state of the superconductive condensate $D_s$ is also spin independent since we are considering spin-singlet pairings. This formula should be used
+    when computing simulations of the superconducting state. Reference \cite{Mjos2019} approximates the delta distribution with Gaussian one of small variance.\\ 
+
+\subsubsection{Transition temperature and energy gap}
+The goal of this discussion will be to derive a universal ratio between $\Delta$ and the crystal temperature. In the last section 
+we already introduced some expressions for $\Delta_{\bm{k}}(T)$ and $V_{\bm{k}\bm{k}}$. Let us consider the simplest case where the potential stays constant $V_{\bm{k}\bm{k}} = V$.\\
+
+The phonon modulated interaction has a cover $\omega_0 = \omega_D$, that is the Debye frequency. Inserting this back to the BCS gap equation 
+\ref{eq:BCS_gap_eq}, we see that the gap loses its $\bm{k}$-dependence, and results in the identity when applying the symmetries
+ruling the crystal:
+\begin{equation*}
+    1 = V\sum_{\bm{k}'} \frac{\tanh\left(\beta E_{\bm{k}'}\right)}{2 E_{\bm{k}'}}.
+\end{equation*}
+This equation can be easily solved for $T=T_C$ or $T = 0$.
+Considering $T$ approaching $T_C$ from bellow, we can assume that the gap vanishes. We replace the $\bm{k}$-sum by an integral over the normal 
+density of state $D_n(\epsilon)$. Due to the shell, the sum occurs in a tiny volume around the Fermi-Surface, so that $D_n(\epsilon)$ is 
+evaluated close to the surface. We assume that in this neighbourhood, $D_n$ varies slowly, such that we avoid some van Hove singularities. Therfore, we can 
+simply approximate $D_n(\epsilon) \rightarrow D_n(0)$. We choose zero because $\epsilon$ is counted relative to the surface in our early thoughts. 
+When introducing $\lambda = V D_n(0)$ we obtain:
+\begin{equation*}
+    \begin{aligned}
+        1 =& \lambda \int_0^{\omega_D} \frac{\tanh\left(\beta\epsilon/2\right)}{\epsilon} \dd \epsilon\\
+        =& \lambda \ln\left(\frac{2e^{\gamma}\beta \omega_D}{\pi}\right).
+    \end{aligned}
+\end{equation*}
+Using $\gamma :=\lim_{m\to\infty} \left(\sum_{l\in\natset{m}} 1/l - \ln(m)\right)$ the Euler-Mascheroni constant. More details are provided
+in \cite{FossheimSudbo2004} p.88-89, and we obtain:
+\[
+    k_B T_C \approx 1.13\cdot  \omega_D e^{-1/\lambda}.
+\]
+For $T\rightarrow 0$ the gap equation takes a simpler form to solve:
+\begin{equation*}
+        1 = V \sum_{\bm{k}'} \frac{1}{2 E_{\bm{k}'}} = \lambda\int_0^{\omega_D}  \frac{1}{\sqrt{\epsilon^2 + \Delta^2}}\dd \epsilon,
+\end{equation*}
+and leads to 
+\[
+    \Delta(T=0) = 2 \omega_D e^{-1/\lambda},
+\]
+according to the same source. We see how these expressions are closely dependent on $\lambda$. Moreover, we can interpret the essential singularity
+at $\lambda\rightarrow 0$ as following: the attractive processes are singular perturbations of the non-interacting electron gas.
+$m$ is very demanding to solve even for simple metals, and is a function of multiple small details of the system. We aim here 
+to acquire qualitative knowledge is its calculation is not the focus here. Let us now bring the ratio
+\[
+    \frac{2\Delta(T=0)}{k_B T_C} = \frac{2 \pi}{e^{\gamma}} \approx 3.52,
+\]  
+which is a universal ratio, and does not depend any more on the properties of the material. Knowing the critical temperature, one can know
+the gap at $\SI{0}{\kelvin}$.\\
+
+In this long section we have derived how the Cooper pairs raise from the coupling of two electrons of opposite spin and momentum. Using a mean field approach
+and a rotation of the basis we were able to reduce the many-body Hamiltonian to a single-body problem. This allowed use to derive a self-consistent solution for 
+the energy gap that the coupling of the electrons left behind. Then we have seen how the gap can be expressed in a basis of the crystallographic symmetries.
+Finally, we derived an expression for the density of the Meissner state and a universal ratio for $\Delta/T_c$.\\
+
+\subsubsection{Proximity effects}
+
+
+\end{document}
